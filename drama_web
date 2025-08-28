@@ -1,0 +1,285 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+# 首页
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+# 关于我们
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+# 活动
+@app.route('/events')
+def events():
+    return render_template('events.html')
+
+# 往期作品
+@app.route('/pastworks')
+def pastworks():
+    return render_template('pastworks.html')
+
+# 加入我们
+@app.route('/join')
+def join():
+    return render_template('join.html')
+
+# 联系我们
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+if __name__ == '__main__':
+    # debug=True 仅开发阶段使用
+    app.run(debug=True)
+
+flask==2.3.3
+gunicorn==21.2.0   # 如果部署到 Render / Railway 等
+
+
+:root {
+  --primary: #6f42c1;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #fafafa;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--primary), #9b5de5);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+
+footer {
+  background: #111;
+  color: #ddd;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 60px;
+}
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Drama Club{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">Drama Club</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('events') }}">活动</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('pastworks') }}">往期作品</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('join') }}">加入我们</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">联系我们</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="container">
+    &copy; 2025 NFLS BCA Drama Club. All rights reserved.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+{% extends "base.html" %}
+{% block title %}首页 - Drama Club{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>“Create. Act. Inspire.”</h1>
+  <p class="lead">Step into the world of theatre!</p>
+  <a class="btn btn-outline-light btn-lg" href="{{ url_for('join') }}">立即加入</a>
+</section>
+
+<div class="container py-5">
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="card card-hover h-100">
+        <div class="card-body">
+          <h5 class="card-title">上半学期</h5>
+          <p class="card-text">多个迷你剧（每段 15 分钟，总计 1 小时）</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card card-hover h-100">
+        <div class="card-body">
+          <h5 class="card-title">下半学期</h5>
+          <p class="card-text">一部 1 小时全长大戏</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card card-hover h-100">
+        <div class="card-body">
+          <h5 class="card-title">新成员福利</h5>
+          <p class="card-text">参加破冰活动即可获得神秘惊喜！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+{% extends "base.html" %}
+{% block title %}关于我们 - Drama Club{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">关于我们</h2>
+  <div class="row">
+    <div class="col-md-6">
+      <h4>指导老师</h4>
+      <p><strong>Mr. Park</strong><br>
+      自 2024 年起带领戏剧社，以热情与专业帮助学生提升创造力与自信心。</p>
+    </div>
+    <div class="col-md-6">
+      <h4>核心成员</h4>
+      <ul class="list-unstyled">
+        <li><strong>社长：</strong>Joyce Ma</li>
+        <li><strong>副社长：</strong>Jena Zhou</li>
+        <li><strong>宣传：</strong>William Wang</li>
+        <li><strong>导演：</strong>Deamon Cheng</li>
+        <li><strong>后台：</strong>Anna Xu</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+{% extends "base.html" %}
+{% block title %}活动 - Drama Club{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">2025 活动安排</h2>
+
+  <h4 class="text-primary">破冰活动 Ice Breaking</h4>
+  <ul>
+    <li>互动游戏 & 团队挑战</li>
+    <li>结识新成员、拓展朋友圈</li>
+    <li>体验表演、即兴、短剧</li>
+    <li>特制甜点、电影、游戏</li>
+  </ul>
+
+  <h4 class="mt-4">演出计划</h4>
+  <ul>
+    <li><strong>第一学期：</strong>多个 15 分钟迷你剧（总计 1 小时）</li>
+    <li><strong>第二学期：</strong>1 小时全长大戏</li>
+  </ul>
+</div>
+{% endblock %}
+
+
+{% extends "base.html" %}
+{% block title %}往期作品 - Drama Club{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">往期作品回顾</h2>
+  <div class="row">
+    <div class="col-md-6">
+      <h4>全长大剧 Full-length</h4>
+      <ul>
+        <li>The Addams Family</li>
+        <li>The Great Gatsby</li>
+        <li>Little Shop of Horrors</li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <h4>迷你剧 Mini-plays</h4>
+      <ul>
+        <li>Classics Never Dies</li>
+        <li>Pirates of the Caribbean</li>
+        <li>LOVE</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+{% extends "base.html" %}
+{% block title %}加入我们 - Drama Club{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-3">如何加入我们</h2>
+  <ol>
+    <li>参加破冰活动，领取神秘福利</li>
+    <li>扫码加入微信群（二维码在破冰活动后公布）</li>
+    <li>一起把故事搬上舞台！</li>
+  </ol>
+</div>
+{% endblock %}
+
+
+{% extends "base.html" %}
+{% block title %}联系我们 - Drama Club{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">联系我们</h2>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>职务</th><th>姓名</th><th>邮箱</th><th>微信</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>社长</td><td>Joyce Ma</td><td>3631446164@qq.com</td><td>wxid_w7k1bxs9pu9a22</td></tr>
+        <tr><td>副社长</td><td>Jena Zhou</td><td>894779428@qq.com</td><td>niuniuzhou1031</td></tr>
+        <tr><td>宣传</td><td>William Wang</td><td>William.Wang26@nflsbca.com</td><td>Wzw1162652191</td></tr>
+        <tr><td>导演</td><td>Deamon Cheng</td><td>daemon.cheng26@nflsbca.com</td><td>llpmx13</td></tr>
+        <tr><td>后台</td><td>Anna Xu</td><td>Anna.Xu26@nflsbca.com</td><td>fttxbbxf</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
